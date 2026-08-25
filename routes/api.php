@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\MovimientoController;
 use App\Http\Controllers\Api\ProcesoController;
 use App\Http\Controllers\Api\VentaController;
 use App\Http\Controllers\Api\UsuarioController;
+use App\Http\Controllers\Api\ClienteController;
 
 
 Route::get('/status', function () {
@@ -55,3 +56,7 @@ Route::post('/ventas', [VentaController::class, 'store']);
 
 //routes/api.php USUARIOS
 Route::apiResource('users', UsuarioController::class);
+
+// routes/api.php CLIENTES
+Route::apiResource('clientes', ClienteController::class);
+Route::post('/clientes', [ClienteController::class, 'store']);
