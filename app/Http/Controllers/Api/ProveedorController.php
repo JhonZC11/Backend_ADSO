@@ -20,6 +20,7 @@ class ProveedorController extends Controller
         $data = $request->validate([
             'nit' => 'required|string|max:50|unique:proveedores,nit',
             'nombre' => 'required|string|max:255',
+            'c_item' => 'nullable|string|max:255',
         ]);
 
         $proveedor = Proveedores::create($data);

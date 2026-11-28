@@ -11,5 +11,6 @@ class Proveedores extends Model
     protected $fillable = [
         'nit',
         'nombre',
+        'c_item',
     ];
 }
