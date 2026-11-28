@@ -43,7 +43,7 @@ class ClienteController extends Controller
             'nombre' => 'required|string',
             'apellidos' => 'required|string',
             'identificacion' => 'required|string',
-            'telefono' => 'nulable|string',
+            'telefono' => 'nullable|string',
             'email' => 'nullable|string',
             'direccion' => 'nullable|string',
             'notas' => 'nullable|string',
