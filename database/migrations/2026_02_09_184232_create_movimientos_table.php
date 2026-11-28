@@ -11,27 +11,31 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('movimientos', function (Blueprint $table) {
-            $table->id();
-            $table->string('motivo');
-            $table->string('n_factura')->nullable();
-            $table->dateTime('fecha_actual');
+    Schema::create('movimientos', function (Blueprint $table) {
+        $table->id();
+        $table->string('motivo');
+        $table->string('documento', 100)->nullable();
+        $table->date('fecha_actual');
 
-            $table->unsignedBigInteger('proveedor')->nullable();
-            $table->string('nombre_proveedor')->nullable();
+        $table->unsignedBigInteger('proveedor')->nullable();
+        $table->string('nombre_proveedor')->nullable();
+        $table->date('fecha_factura')->nullable();
 
-            $table->dateTime('fecha_factura')->nullable();
+        $table->string('productoId');
+        $table->text('descripcion_item')->nullable();
 
-            $table->unsignedBigInteger('id_item')->nullable();
-            $table->text('descripcion_item')->nullable();
+        $table->decimal('cantidad', 12, 2);
+        $table->decimal('valor_unitario', 14, 2);
+        $table->decimal('valor_total', 16, 2);
 
-            $table->decimal('cantidad_kg', 10, 2)->default(0);
-            $table->decimal('valor_unitario', 10, 2)->default(0);
-            $table->decimal('valor_total', 10, 2)->default(0);
+        $table->string('tipo');            // entrada | salida
+        $table->text('notas')->nullable();
 
-            $table->text('notas')->nullable();
-            $table->timestamps();
-        });
+        $table->decimal('stockAnterior', 12, 2)->nullable();
+        $table->decimal('stockNuevo', 12, 2)->nullable();
+
+        $table->timestamps();
+    });
     }
 
     /**

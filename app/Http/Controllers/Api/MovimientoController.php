@@ -44,20 +44,24 @@ class MovimientoController extends Controller
             'stockAnterior' => 'nullable|numeric|min:0',
             'stockNuevo' => 'nullable|numeric|min:0',
         ]);
-    
-        $producto = Producto::find(1);
-        $stockActual = $producto?->stock_actual ?? 0;
-
-
-        // Cálculo automático del total
-        $data['valor_total'] = $data['cantidad'] * $data['valor_unitario'];
-        $data['stockAnterior'] = $stockActual;
         
-        $stockNuevo = $data['stockNuevo'] = $data['tipo'] === 'entrada' ? $stockActual + $data['cantidad'] : $stockActual - $data['cantidad'];
+ $producto = Producto::where('codigo', $data['productoId'])->first();
 
-        $producto->stock_actual = $stockNuevo;
-        
-        $producto->save();
+if (!$producto) {
+    return response()->json(['message' => 'El producto no existe'], 422);
+}
+
+$stockActual = $producto->stock_actual ?? 0;
+
+// Cálculo automático del total y del stock
+$data['valor_total']   = $data['cantidad'] * $data['valor_unitario'];
+$data['stockAnterior'] = $stockActual;
+$data['stockNuevo']    = $data['tipo'] === 'entrada'
+    ? $stockActual + $data['cantidad']
+    : $stockActual - $data['cantidad'];
+
+$producto->stock_actual = $data['stockNuevo'];
+$producto->save();
         
 /*
         // Verificar si el producto existe
