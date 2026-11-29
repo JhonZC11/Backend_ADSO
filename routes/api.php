@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\VentaController;
 use App\Http\Controllers\Api\UsuarioController;
 use App\Http\Controllers\Api\ClienteController;
 use App\Http\Controllers\Api\RevisionInventarioController;
+use App\Http\Controllers\Api\CajaController;
 
 Route::get('/status', function () {
     return response()->json([
@@ -63,3 +64,11 @@ Route::apiResource('users', UsuarioController::class);
 // routes/api.php CLIENTES
 Route::apiResource('clientes', ClienteController::class);
 Route::post('/clientes', [ClienteController::class, 'store']);
+
+
+
+
+Route::get('/cajas', [CajaController::class, 'index']);
+Route::get('/cajas/estado/{fecha}', [CajaController::class, 'estado']);
+Route::post('/cajas', [CajaController::class, 'store']);
+Route::post('/cajas/{id}/cerrar', [CajaController::class, 'cerrar']);
