@@ -25,7 +25,7 @@ class Producto extends Model
 
     protected $casts = [
         'categoria_id' => 'string',
-        'stock_actual' => 'integer',
+        'stock_actual' => 'float',
         'stock_minimo' => 'integer',
         'stock_maximo' => 'integer',
         'precio_unitario' => 'decimal:2',

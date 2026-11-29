@@ -46,6 +46,20 @@ class ProcesoController extends Controller
         // ✅ Actualizar inventario justo después de crear el proceso
         $productoOrigen  = Producto::find($data['producto_procesar']);
         $productoDestino = Producto::find($data['producto_procesado']);
+
+
+        if($data['producto_procesar'] == 4){
+            $bolsa = Producto::find(10);
+            $bolsa->stock_actual = $bolsa->stock_actual - 1;
+            $bolsa->save();
+        }
+
+        if($data['producto_procesar'] == 1){
+            $quimico = Producto::find(7);
+            $valorQuimico = $data['kg_procesar'] * 0.015;
+            $quimico->stock_actual = $quimico->stock_actual - $valorQuimico;
+            $quimico->save();
+        }
     
         /* DEBUG - verificar antes de operar (quitar cuando funcione)
         dd([
