@@ -9,7 +9,7 @@ use App\Http\Controllers\Api\ProcesoController;
 use App\Http\Controllers\Api\VentaController;
 use App\Http\Controllers\Api\UsuarioController;
 use App\Http\Controllers\Api\ClienteController;
-
+use App\Http\Controllers\Api\RevisionInventarioController;
 
 Route::get('/status', function () {
     return response()->json([
@@ -32,6 +32,9 @@ Route::put('/productos/{id}', [ProductoController::class, 'update']);
 Route::delete('/productos/{id}', [ProductoController::class, 'destroy']);
 Route::get('/productos/{id}', [ProductoController::class, 'show']);
 
+
+Route::get('/revisiones-inventario', [RevisionInventarioController::class, 'index']);
+Route::post('/revisiones-inventario', [RevisionInventarioController::class, 'store']);
 
 // routes/api.php PROVEEDORES
 Route::apiResource('proveedores', ProveedorController::class);
