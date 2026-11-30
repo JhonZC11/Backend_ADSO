@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\UsuarioController;
 use App\Http\Controllers\Api\ClienteController;
 use App\Http\Controllers\Api\RevisionInventarioController;
 use App\Http\Controllers\Api\CajaController;
+use App\Http\Controllers\Api\LiquidacionNominaController;
 
 Route::get('/status', function () {
     return response()->json([
@@ -72,3 +73,14 @@ Route::get('/cajas', [CajaController::class, 'index']);
 Route::get('/cajas/estado/{fecha}', [CajaController::class, 'estado']);
 Route::post('/cajas', [CajaController::class, 'store']);
 Route::post('/cajas/{id}/cerrar', [CajaController::class, 'cerrar']);
+
+
+
+
+
+Route::get('/nomina/pendientes', [LiquidacionNominaController::class, 'pendientes']);
+Route::get('/nomina/liquidaciones', [LiquidacionNominaController::class, 'index']);
+Route::get('/nomina/liquidaciones/{id}', [LiquidacionNominaController::class, 'show']);
+Route::post('/nomina/liquidaciones', [LiquidacionNominaController::class, 'store']);
+Route::post('/nomina/liquidaciones/{id}/pagar', [LiquidacionNominaController::class, 'pagar']);
+Route::delete('/nomina/liquidaciones/{id}', [LiquidacionNominaController::class, 'destroy']);
